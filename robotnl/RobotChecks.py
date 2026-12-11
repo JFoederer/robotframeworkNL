@@ -332,7 +332,7 @@ class RobotChecks:
                     BuiltIn().log("Evaluating '%s' %s '%s'" % (lValue, OperatorKeyword, rValue))
                     EvaluatedResult = BuiltIn().run_keyword(OperatorKeyword, lValue, rValue)
                 else:
-                    BuiltIn().log("Evaluating '%s' '%s'" % (OperatorKeyword, lValue))
+                    BuiltIn().log("Evaluating '%s' %s" % (lValue, OperatorKeyword))
                     EvaluatedResult = BuiltIn().run_keyword(OperatorKeyword, lValue)
 
                 EvaluatedResult = "failed" if str(EvaluatedResult).lower() != "true" else "passed"
@@ -356,7 +356,7 @@ class RobotChecks:
         if OperatorKeyword is None:
             ReportString = f"{checkType} check on '{s_LeftOperand}'"
         elif not RightOperand:
-            ReportString = f"{checkType} check on '{OperatorKeyword} {s_LeftOperand}'"
+            ReportString = f"{checkType} check on '{s_LeftOperand} {OperatorKeyword}'"
         else:
             ReportString = f"{checkType} check on '{s_LeftOperand} {OperatorKeyword} {s_RightOperand}'"
 
